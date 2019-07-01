@@ -7,7 +7,7 @@ For more information about the .nnet format see [the nnet repository](https://gi
 Marabou does not support all constructs of TensorFlow's format, if you run into problems, consider using converters from the .nnet repository.
 
 # Property Format
-Properties can be specified as .txt file (via the command line) or via the Python interface. 
+Properties can be specified as .txt file (via the command line) or using the Python interface. 
 
 The .txt file format consists of inequalities over input and output ranges, where input variables are x0 to xN and output variables as y0 to yM, where the network has N+1 inputs and M+1 outputs. Each line contains a single inequality and the lines are implicitly connected by a conjunction. Disjunctive properties need to be broken down into multiple property files and checked in separate queries.
 
