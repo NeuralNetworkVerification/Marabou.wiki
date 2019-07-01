@@ -11,7 +11,7 @@ Properties can be specified as .txt file (in the command line) or through the Py
 
 The .txt file format consists of inequalities over input and output ranges, where input variables are x0 to xN and output variables as y0 to yM, where the network has N+1 inputs and M+1 outputs. Each line contains a single inequality and the lines are implicitly connected by a conjunction. Disjunctive properties need to be broken down into multiple property files and checked in separate queries.
 
-## Example - ACAS Property 1
+## Example - ACAS Property 1 in .txt format
 ```
 x0 >= 0.6
 x0 <= 0.6798577687
