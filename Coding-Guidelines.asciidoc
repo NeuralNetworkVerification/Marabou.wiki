@@ -33,11 +33,11 @@ format of the symbol name should be
 `+_marabou__<NAMESPACE>__...__<NAMESPACE>__<FILE>_h_` (two underscores between
 namespaces and at start and end).
 
-*AZ: make a namespace organization in the codebase*
+
 
 Notice that the <FILE> section may have single underscores in it.
 
-Example: *AZ: invented namespaces for the example*
+Example: 
 
 [source,c++]
 ```
@@ -56,13 +56,6 @@ namespace acas{
 
 #endif /*_marabou__parser__acas_h_ */
 ```
-
-*AZ: revise this*
-For test classes. Unit test classes (under `+tests/+`) are implemented as
-header files and do not need to be in a namespace, nor guarded by a
-preprocessor macro. The idea is to keep them as simple and clean as possible,
-so the tests can be easily read. They are special-purpose and compiled and
-linked individually, so they don't need these protections.
 
 ## Forward Declarations
 
@@ -85,58 +78,6 @@ As a basic rule, do not define functions in the header if they have more than
 For every function that violates that rule, add a justification as a comment.
 
 ## Names and Order of Includes
-
-*AZ: this needs discussion for Marabou*
-Header files in Marabou are to be declared as either private or public:
-
-[source,c++]
-```
-#include "marabou_private.h"
-```
-
-or
-
-[source,c++]
-```
-#include "marabou_public.h"
-```
-
-All header files declared as public are part of the public API of Marabou
-and can not include private Marabou header files.
-
-Use the following order for readability and to avoid hidden dependencies:
-
-. marabou_public.h or marabou_private.h (before the link:#the-define-guard[header guard]).
-. related header
-. C library headers
-. {cpp} library headers
-. other libraries' headers
-. your project's headers
-
-For example, in `+src/smt/smt_engine_check_proof.cpp+`:
-
-[source,c++]
-```
-#include <fcntl.h>
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <unistd.h>
-
-#include <cstdlib>
-#include <cstring>
-#include <fstream>
-#include <string>
-
-#include "base/configuration_private.h"
-...
-#include "util/statistics_registry.h"
-
-...
-namespace marabou {
-...
-} // namespace marabou
-```
-
 Within each section the includes should be ordered *alphabetically*. Note that
 older code might not conform to this rule and should be fixed when convenient.
 
@@ -149,20 +90,17 @@ again in the related.cpp (i.e., foo.cpp can rely on foo.h's includes).
 # Scoping
 
 ## Namespaces
-
-
-Everything in Marabou should reside in the Marabou namespace or a sub-namespace.      
+In the future we want to more everything in Marabou to reside in the Marabou namespace or a sub-namespace.      
 Generally, the sub-namespace follows the module (and thus the source directory)
 structure.
 The name of a sub-namespace should contain lowercase letters only,
 even for acronyms (e.g. `+marabou::smt+`, `+marabou::main+`, `+marabou::parser+`)
 See also <<naming-namespaces,Naming of Namespaces>>.
 
-*AZ: CVC4 specifice, revise*
-Note that certain base types reside in namespace Marabou directly instead of a
+Note that certain base types might reside in namespace Marabou directly instead of a
 sub-namespace despite belonging to a module.
 These base types are user-visible classes (such as `+marabou::Exception+`),
-core functionality classes, and utility classes from `+src/util/+`.
+core functionality classes, and utility classes.
 
 Terminate namespaces with comments as shown in the
 link:#the-define-guard[header guards example].
@@ -465,22 +403,6 @@ only one other class access to it. However, most classes should interact with
 other classes solely through their public members.
 
 ## Exceptions
-*AZ: revise exceptions*
-In the future we want Marabou internals to be exception-free.
-
-Do not use {cpp} exceptions internally.
-Internal errors should be handled as such.
-Use assertions (`+Assert+`) for internal contracts.
-Use `+AlwaysAssert+` for serious errors in internal code that
-should never occur and that require the execution to abort. Do not
-use `+AlwaysAssert+` in performance critical code;
-use it sparingly.
-
-Do not use `+Assert(false)+`. Use `+Unreachable()+` or an appropriate
-condition for the assertion instead.
-
-Only guard the public API with exceptions.
-All exceptions should inherit from `+marabou::Exception+`.
 
 Do not use throw specifiers since they are deprecated in {cpp}11.
 Document exceptions that can be thrown.
@@ -874,6 +796,4 @@ a name, it is almost always your name that is given.
 ```
 
 # Formatting
-*AZ: Do we use anything?*
-We use `+clang-format+` to format our code.
-See also link:Developer-Guide#formatting-with-clang-format[Developer Guide].
+Follow existing patterns. 
