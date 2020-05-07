@@ -2,8 +2,8 @@
 :toc-title:
 :toclevels: 0
 
-This Style Guide is based on  https://github.com/CVC4/CVC4/wiki/Code-Style-Guideline[CVC4 Coding Guidelines] which is based on https://google.github.io/styleguide/cppguide.html[Google {cpp} Style
-Guide].
+This Style Guide is based on  https://github.com/CVC4/CVC4/wiki/Code-Style-Guideline[CVC4 Coding Guidelines] (and by extension https://google.github.io/styleguide/cppguide.html[Google {cpp} Style
+Guide]).
 
 # Table of Contents
 
