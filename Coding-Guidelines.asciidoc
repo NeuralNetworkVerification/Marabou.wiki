@@ -2,7 +2,7 @@
 :toc-title:
 :toclevels: 0
 
-This Style Guide is based on the https://google.github.io/styleguide/cppguide.html[Google {cpp} Style
+This Style Guide is based on the CVC4 Coding Guidelines (https://github.com/CVC4/CVC4/wiki/Code-Style-Guidelines) which is based on https://google.github.io/styleguide/cppguide.html[Google {cpp} Style
 Guide].
 
 # Table of Contents
@@ -798,4 +798,3 @@ a name, it is almost always your name that is given.
 # Formatting
 Follow existing patterns. 
 
-Acknowledgments: The Coding Guidelines are an adaptation of the CVC4 Coding Guidelines (https://github.com/CVC4/CVC4).
