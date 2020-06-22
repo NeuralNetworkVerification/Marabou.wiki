@@ -54,8 +54,7 @@ Travis builds succeeded.
 ## Coding Style Guidelines ##
 
 - Each `TODO`/`FIXME` *must* link to a GitHub issue.
-- Traversing expressions *must not* be done recursively if the data structure
-  can be deeply nested. Recursion *should* be justified by a comment in the code
+- Recursion *should* be justified by a comment in the code
   and avoided if possible.
 
 ## Unit Tests
