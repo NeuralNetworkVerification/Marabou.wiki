@@ -1,5 +1,7 @@
 # Contributing to Marabou #
 
+Acknowledgment: This document is adapted from CVC4 Developer guide.
+
 Contributors to Marabou are expected to [create their own
 fork](https://help.github.com/articles/fork-a-repo/) of the Marabou repository. All
 changes that should be merged into master should be submitted and reviewed via
