@@ -1,6 +1,6 @@
 ## To profile Marabou with perf you need:
 
-1. perf - profiling tool (obtained using apt install, run perf to see a suggestion of package to install)
+1. perf - profiling tool (obtained using apt install, run perf to see which package to install)
 
 2. FlameGraph - a perl tool which visualizes perf reports. Tool is available on GitHub -`git clone https://github.com/brendangregg/FlameGraph`. For more information see [here](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html#Instructions).
 
