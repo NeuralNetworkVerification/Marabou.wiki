@@ -2,7 +2,7 @@
 
 1. perf - profiling tool (obtained using apt install, run perf to see which package to install)
 
-2. FlameGraph - a perl tool which visualizes perf reports. Tool is available on GitHub -`git clone https://github.com/brendangregg/FlameGraph`. For more information see [here](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html#Instructions).
+2. FlameGraph - a perl tool which visualizes perf reports. Tool is available on GitHub - [https://github.com/brendangregg/FlameGraph](https://github.com/brendangregg/FlameGraph). For more information see [here](http://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html#Instructions).
 
 3. Ensure `debuginfo` package is installed on Linux ( this is needed for the DWARF format, which is crucial to obtain correct stack information in the report when working with C/C++).
 
