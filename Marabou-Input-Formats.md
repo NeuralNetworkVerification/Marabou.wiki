@@ -17,7 +17,8 @@ The .txt file format consists of inequalities over input and output ranges, wher
 Scalar         ::= <double>
 InputVariable  ::= x<integer>
 OutputVariable ::= y<integer>
-Variable       ::= InputVariable | OutputVariable
+HiddenVariable ::= h_<integer>_<integer>                            (layer and node index)
+Variable       ::= InputVariable | OutputVariable | HiddenVariable
 Rel            ::= >= | = | <=
 Coefficient    ::= + | - | <double>
 Addend         ::= Coefficient Variable                              (no separating space)
