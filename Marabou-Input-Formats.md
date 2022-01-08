@@ -11,8 +11,7 @@ Properties can be specified as .txt file (via the command line) or using the Pyt
 
 The .txt file format consists of inequalities over input and output ranges, where input variables are x0 to xN and output variables as y0 to yM, where the network has N+1 inputs and M+1 outputs. Each line contains a single inequality and the lines are implicitly connected by a conjunction. Disjunctive properties need to be broken down into multiple property files and checked in separate queries.
 
-
-The grammar of admitted properties: 
+## Property grammar: 
 
 ```
 Scalar         ::= <double>
