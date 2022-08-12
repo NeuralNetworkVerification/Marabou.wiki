@@ -22,7 +22,8 @@ Variable       ::= InputVariable | OutputVariable | HiddenVariable
 Rel            ::= >= | = | <=
 Coefficient    ::= + | - | <double>
 Addend         ::= Coefficient Variable                              (no separating space)
-Line           ::= [Addend] Rel Scalar
+Comment        ::= //<string>
+Line           ::= [Addend] Rel Scalar | Comment
 Property       ::= [Line]
 ```
 
